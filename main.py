@@ -30,9 +30,12 @@ def destination():
 
 
 def main():
-    """Write the fixed excuse once."""
+    """Write the fixed excuse once, after checking the gate limits."""
+    text = LINE.strip()
+    assert 1 <= len(text) <= 200
+    assert "\n" not in text
     with open(destination(), "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE)
+        handle.write(text + "\n")
 
 
 if __name__ == "__main__":
